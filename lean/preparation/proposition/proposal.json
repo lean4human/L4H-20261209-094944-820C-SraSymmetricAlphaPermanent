@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\geq 1$, every real symmetrizable inverse $M$-matrix $A$ of size $n\\times n$, and every real $\\alpha>0$ with $\\alpha\\notin\\{\\tfrac12,1\\}$",
+      "id": "dimension-and-orders",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∀ A : Matrix (Fin n) (Fin n) ℝ,\n    InverseMMatrix A → Symmetrizable A →\n    ∀ α : ℝ, 0 < α → α ≠ (1 / 2 : ℝ) → α ≠ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An inverse $M$-matrix $A=(a_{ij})$ has nonnegative entries, is invertible, and has $(A^{-1})_{ij}\\leq 0$ for $i\\ne j$.",
+      "id": "inverse-m-matrix",
+      "lean_fragment": "def SraSymmetricAlphaPermanent.InverseMMatrix {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j : Fin n, 0 ≤ A i j) ∧ IsUnit A.det ∧\n    ∀ i j : Fin n, i ≠ j → A⁻¹ i j ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Symmetrizability means that there is a diagonal matrix $D$ with strictly positive diagonal entries such that $DAD^{-1}$ is symmetric.",
+      "id": "positive-diagonal-similarity",
+      "lean_fragment": "def SraSymmetricAlphaPermanent.Symmetrizable {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∃ δ : Fin n → ℝ, (∀ i : Fin n, 0 < δ i) ∧\n    (Matrix.diagonal δ * A * Matrix.diagonal (fun i => (δ i)⁻¹)).IsSymm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{per}_{\\alpha}(A_S)=\\sum_{\\pi\\in\\operatorname{Sym}(S)}\\alpha^{c(\\pi)}\\prod_{i\\in S}a_{i,\\pi(i)},",
+      "id": "cycle-weighted-permanent",
+      "lean_fragment": "noncomputable def SraSymmetricAlphaPermanent.alphaPermanent {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (α : ℝ) (H : Matrix ι ι ℝ) : ℝ :=\n  ∑ π : Equiv.Perm ι,\n    α ^ (π.cycleType.card + (Finset.univ.filter (fun i => π i = i)).card) *\n      ∏ i : ι, H i (π i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[n]=\\{1,\\ldots,n\\}$ and $A_S=A[S,S]$ for the principal submatrix with row and column set $S$.",
+      "id": "principal-restriction-and-empty-set",
+      "lean_fragment": "noncomputable def SraSymmetricAlphaPermanent.principalAlphaPermanent {n : ℕ}\n    (α : ℝ) (A : Matrix (Fin n) (Fin n) ℝ) (S : Finset (Fin n)) : ℝ :=\n  alphaPermanent α (A.submatrix (fun i : S => (i : Fin n)) (fun i : S => (i : Fin n)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{per}_{\\alpha}(A_S)\\operatorname{per}_{\\alpha}(A_T)\\leq \\operatorname{per}_{\\alpha}(A_{S\\cup T})\\operatorname{per}_{\\alpha}(A_{S\\cap T}).",
+      "id": "log-supermodularity",
+      "lean_fragment": "∀ S T : Finset (Fin n),\n      principalAlphaPermanent α A S * principalAlphaPermanent α A T ≤\n        principalAlphaPermanent α A (S ∪ T) * principalAlphaPermanent α A (S ∩ T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty principal submatrix has $\\alpha$-permanent $1$.",
+      "id": "empty-principal-value",
+      "lean_fragment": "∑ π : Equiv.Perm ι,\n    α ^ (π.cycleType.card + (Finset.univ.filter (fun i => π i = i)).card) *\n      ∏ i : ι, H i (π i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51145144bf0de6c4389efe8a914a45da36a058d1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the full universal affirmative claim using the cycle-weighted principal α-permanent. A symmetric four-dimensional witness at α = 1/200 refutes this claim.",
+      "credit": "Suvrit Sra poses §4(b) in the 2026 preprint. Sra's Theorem 1.1 and Remark 3.1 give the two Gaussian cases and the tree case draws on Royen. The explicit symmetric refutation and its Lean proof are credited to TrureTuring.",
+      "motivation": "The Koteljanskii inequality holds for principal α-permanents of symmetrizable inverse M-matrices at α = 1 and α = 1/2. Sra asks whether the inequality extends to every other positive order.",
+      "statement": "For every integer $n\\geq 1$, every real symmetrizable inverse $M$-matrix $A$ of size $n\\times n$, and every real $\\alpha>0$ with $\\alpha\\notin\\{\\tfrac12,1\\}$, is the set function $S\\mapsto\\operatorname{per}_{\\alpha}(A_S)$ log-supermodular? In other words, does the following inequality hold for all $S,T\\subseteq[n]$?\n\n$$\n\\operatorname{per}_{\\alpha}(A_S)\\operatorname{per}_{\\alpha}(A_T)\\leq \\operatorname{per}_{\\alpha}(A_{S\\cup T})\\operatorname{per}_{\\alpha}(A_{S\\cap T}).\n$$",
+      "title": "Sra’s Koteljanskii inequality question for α-permanents of symmetrizable inverse M-matrices"
+    },
+    "zh": {
+      "contribution": "Lean 目标用按循环加权的主 α-积和式表达完整的全称肯定命题。四阶对称逆 M 矩阵在 α = 1/200 时给出反例。",
+      "credit": "Suvrit Sra 在 2026 年预印本第 4 节 (b) 提出问题。定理 1.1 和注 3.1 给出两个高斯情形，树图情形用到 Royen 的结果。对称反例及其 Lean 形式化否证归功于 TrureTuring。",
+      "motivation": "可对称化逆 M 矩阵的主 α-积和式在 α = 1 和 α = 1/2 时满足 Koteljanskii 不等式。Sra 询问这一结论是否可推广至其余所有正阶。",
+      "statement": "对每个整数 $n\\geq 1$、每个 $n\\times n$ 的实可对称化逆 $M$ 矩阵 $A$，以及每个满足 $\\alpha\\notin\\{\\tfrac12,1\\}$ 的正实数 $\\alpha$，集合函数 $S\\mapsto\\operatorname{per}_{\\alpha}(A_S)$ 是否对数超模？也就是说，下式是否对所有 $S,T\\subseteq[n]$ 成立？\n\n$$\n\\operatorname{per}_{\\alpha}(A_S)\\operatorname{per}_{\\alpha}(A_T)\\leq \\operatorname{per}_{\\alpha}(A_{S\\cup T})\\operatorname{per}_{\\alpha}(A_{S\\cap T}).\n$$",
+      "title": "Sra 关于可对称化逆 M 矩阵 α-积和式的 Koteljanskii 不等式问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094944-820C-SraSymmetricAlphaPermanent",
+  "review_scope": {
+    "boundary_cases": "The empty principal α-permanent equals one because its unique permutation has zero cycles and an empty product. Nested subsets give equality. The orders one half and one are handled by the source's positive results.",
+    "correspondence": {
+      "conclusion": "Every pair of index subsets satisfies the product comparison with the union-intersection product on the greater-or-equal side.",
+      "correspondence": "The two index inclusions preserve principal restriction, the count adds fixed points to nontrivial cycles, and the closed Lean proposition retains all matrix, order and subset quantifiers.",
+      "definitions": "The introduction defines principal restriction and positive diagonal similarity. Definitions 1.3 and 1.4 give inverse M-matrices and log-supermodularity. Equation (3.1) defines the cycle-weighted α-permanent.",
+      "hypotheses": "The matrix is real and square in an arbitrary positive dimension, is an inverse M-matrix and admits a positive diagonal similarity to a symmetric matrix. The real order is positive and excludes one half and one.",
+      "reviewer": "site-review-6mYqzr0I54FBDndFRoOpyJFP_TQPMqd_jVANhVIJljs",
+      "scope": "The affirmative extension posed in §4(b) is the registered proposition. Section 4(a) asks for a classification at order one, §4(c) asks for a uniform threshold in each fixed dimension, and §4(d) asks about a reciprocal-permanent polynomial.",
+      "source_statement": "Suvrit Sra, A Koteljanskii inequality for permanents, arXiv:2609.39979v1, printed and PDF p. 6, §4(b)."
+    },
+    "dependencies": "The target uses Mathlib matrix inverse, symmetry, permutations and finite subsets. The separate proof uses the fixed TrureTuring theorem SraSymmetricAlphaPermanentRefutation.result, whose claim uses the same four definitions.",
+    "domains": "The dimension is a positive natural number, Fin n indexes the real square matrix, the order is real, and both test sets are finite subsets of the full index type.",
+    "nonvacuity": "The four-dimensional symmetric matrix with cyclic rows starting at (7,2,1,2) has a nonsingular inverse with nonpositive off-diagonal entries. Its α = 1/200 and S = {1,2,3}, T = {1,3,4} are eligible and the required product comparison fails.",
+    "preparer": "site-publication-51145144bf0de6c4389efe8a914a45da36a058d1",
+    "reviewer": "site-review-6mYqzr0I54FBDndFRoOpyJFP_TQPMqd_jVANhVIJljs",
+    "source_sha256": "6b4aed64f5fbf57ece9b60642302dac4831d23ff069b18c872e05da0c6cbd247",
+    "target_digest": "741173f4cdf83919cc497b253c8d62d9f79041c67f1dac02e2cd572ff53253cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Suvrit Sra"
+    ],
+    "locator": "arXiv:2609.39979v1, p. 6, Section 4(b), beginning “For symmetrizable inverse M-matrices”. 第 6 页第 4 节 (b)。",
+    "path": "README.md",
+    "prior_credit": "Suvrit Sra asks the question in §4(b). Theorem 1.1 establishes α = 1, and Remark 3.1 establishes α = 1/2 and records the all-positive-order tree case using Royen (2025, §4). The later TrureTuring result refutes the universal affirmative assertion with a symmetric 4 × 4 inverse M-matrix at α = 1/200.",
+    "revision": "51145144bf0de6c4389efe8a914a45da36a058d1",
+    "sha256": "6b4aed64f5fbf57ece9b60642302dac4831d23ff069b18c872e05da0c6cbd247"
+  },
+  "source_digest": "6b4aed64f5fbf57ece9b60642302dac4831d23ff069b18c872e05da0c6cbd247",
+  "sources": {
+    "README.md": {
+      "sha256": "6b4aed64f5fbf57ece9b60642302dac4831d23ff069b18c872e05da0c6cbd247"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.GroupTheory.Perm.Cycle.Type\nimport Mathlib.LinearAlgebra.Matrix.NonsingularInverse\nimport Mathlib.LinearAlgebra.Matrix.Symmetric\n\nopen scoped BigOperators\n\n/-- Sra's inverse M-matrix condition for a real matrix. -/\ndef SraSymmetricAlphaPermanent.InverseMMatrix {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j : Fin n, 0 ≤ A i j) ∧ IsUnit A.det ∧\n    ∀ i j : Fin n, i ≠ j → A⁻¹ i j ≤ 0\n\n/-- Symmetry after similarity by a positive diagonal matrix. -/\ndef SraSymmetricAlphaPermanent.Symmetrizable {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∃ δ : Fin n → ℝ, (∀ i : Fin n, 0 < δ i) ∧\n    (Matrix.diagonal δ * A * Matrix.diagonal (fun i => (δ i)⁻¹)).IsSymm\n\n/-- Equation (3.1), counting the nontrivial cycles and the fixed points. -/\nnoncomputable def SraSymmetricAlphaPermanent.alphaPermanent {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (α : ℝ) (H : Matrix ι ι ℝ) : ℝ :=\n  ∑ π : Equiv.Perm ι,\n    α ^ (π.cycleType.card + (Finset.univ.filter (fun i => π i = i)).card) *\n      ∏ i : ι, H i (π i)\n\n/-- The α-permanent on the principal submatrix indexed by `S`. -/\nnoncomputable def SraSymmetricAlphaPermanent.principalAlphaPermanent {n : ℕ}\n    (α : ℝ) (A : Matrix (Fin n) (Fin n) ℝ) (S : Finset (Fin n)) : ℝ :=\n  alphaPermanent α (A.submatrix (fun i : S => (i : Fin n)) (fun i : S => (i : Fin n)))\n\nopen SraSymmetricAlphaPermanent\n\n/-- The universal affirmative assertion in Sra's Section 4(b). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ A : Matrix (Fin n) (Fin n) ℝ,\n    InverseMMatrix A → Symmetrizable A →\n    ∀ α : ℝ, 0 < α → α ≠ (1 / 2 : ℝ) → α ≠ 1 →\n    ∀ S T : Finset (Fin n),\n      principalAlphaPermanent α A S * principalAlphaPermanent α A T ≤\n        principalAlphaPermanent α A (S ∪ T) * principalAlphaPermanent α A (S ∩ T)\n",
+    "state": "preparing",
+    "target_digest": "741173f4cdf83919cc497b253c8d62d9f79041c67f1dac02e2cd572ff53253cf"
+  },
+  "target_id": "proposition"
+}
