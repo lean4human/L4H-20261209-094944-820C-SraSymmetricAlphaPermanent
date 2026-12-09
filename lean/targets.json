@@ -24,6 +24,30 @@
           "value": "两个高斯情形给出 α = 1/2 与 α = 1 时的对数超模性。本题问，单凭正对角相似下的可对称性，能否将同一不等式推广到其余所有正阶，包括逆矩阵的图含环的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty principal α-permanent equals one because its unique permutation has zero cycles and an empty product. Nested subsets give equality. The orders one half and one are handled by the source's positive results.",
+        "correspondence": {
+          "conclusion": "Every pair of index subsets satisfies the product comparison with the union-intersection product on the greater-or-equal side.",
+          "correspondence": "The two index inclusions preserve principal restriction, the count adds fixed points to nontrivial cycles, and the closed Lean proposition retains all matrix, order and subset quantifiers.",
+          "definitions": "The introduction defines principal restriction and positive diagonal similarity. Definitions 1.3 and 1.4 give inverse M-matrices and log-supermodularity. Equation (3.1) defines the cycle-weighted α-permanent.",
+          "hypotheses": "The matrix is real and square in an arbitrary positive dimension, is an inverse M-matrix and admits a positive diagonal similarity to a symmetric matrix. The real order is positive and excludes one half and one.",
+          "reviewer": "site-review-6mYqzr0I54FBDndFRoOpyJFP_TQPMqd_jVANhVIJljs",
+          "scope": "The affirmative extension posed in §4(b) is the registered proposition. Section 4(a) asks for a classification at order one, §4(c) asks for a uniform threshold in each fixed dimension, and §4(d) asks about a reciprocal-permanent polynomial.",
+          "source_statement": "Suvrit Sra, A Koteljanskii inequality for permanents, arXiv:2609.39979v1, printed and PDF p. 6, §4(b)."
+        },
+        "dependencies": "The target uses Mathlib matrix inverse, symmetry, permutations and finite subsets. The separate proof uses the fixed TrureTuring theorem SraSymmetricAlphaPermanentRefutation.result, whose claim uses the same four definitions.",
+        "domains": "The dimension is a positive natural number, Fin n indexes the real square matrix, the order is real, and both test sets are finite subsets of the full index type.",
+        "evidence": {
+          "audit_sha256": "c7638ffa2518d4502991e262c9c65f23d89cd797af1790827f1bfd0e4df1dca6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1141bf9c51250b47e01dbf6059e2d2797794d4412d0b4b90de10afe873ee2476"
+        },
+        "nonvacuity": "The four-dimensional symmetric matrix with cyclic rows starting at (7,2,1,2) has a nonsingular inverse with nonpositive off-diagonal entries. Its α = 1/200 and S = {1,2,3}, T = {1,3,4} are eligible and the required product comparison fails.",
+        "preparer": "site-publication-51145144bf0de6c4389efe8a914a45da36a058d1",
+        "reviewer": "site-review-6mYqzr0I54FBDndFRoOpyJFP_TQPMqd_jVANhVIJljs",
+        "source_sha256": "6b4aed64f5fbf57ece9b60642302dac4831d23ff069b18c872e05da0c6cbd247",
+        "target_digest": "741173f4cdf83919cc497b253c8d62d9f79041c67f1dac02e2cd572ff53253cf"
+      },
       "source": {
         "authors": [
           "Suvrit Sra"
@@ -34,7 +58,7 @@
         "revision": "51145144bf0de6c4389efe8a914a45da36a058d1",
         "sha256": "6b4aed64f5fbf57ece9b60642302dac4831d23ff069b18c872e05da0c6cbd247"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "741173f4cdf83919cc497b253c8d62d9f79041c67f1dac02e2cd572ff53253cf"
     }
   }
