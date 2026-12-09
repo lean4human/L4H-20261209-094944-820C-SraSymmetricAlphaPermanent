@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094944-820C-SraSymmetricAlphaPermanent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\geq 1$, every real symmetrizable inverse $M$-matrix $A$ of size $n\\times n$, and every real $\\alpha>0$ with $\\alpha\\notin\\{\\tfrac12,1\\}$, is the set function $S\\mapsto\\operatorname{per}_{\\alpha}(A_S)$ log-supermodular? In other words, does the following inequality hold for all $S,T\\subseteq[n]$?\n\n$$\n\\operatorname{per}_{\\alpha}(A_S)\\operatorname{per}_{\\alpha}(A_T)\\leq \\operatorname{per}_{\\alpha}(A_{S\\cup T})\\operatorname{per}_{\\alpha}(A_{S\\cap T}).\n$$",
+          "title": "Sra’s Koteljanskii inequality question for α-permanents of symmetrizable inverse M-matrices",
+          "value": "The two Gaussian cases give log-supermodularity at α = 1/2 and α = 1. This question asks whether positive diagonal symmetrization alone gives the same inequality at every other positive order, including matrices whose inverse has a cyclic graph."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\geq 1$、每个 $n\\times n$ 的实可对称化逆 $M$ 矩阵 $A$，以及每个满足 $\\alpha\\notin\\{\\tfrac12,1\\}$ 的正实数 $\\alpha$，集合函数 $S\\mapsto\\operatorname{per}_{\\alpha}(A_S)$ 是否对数超模？也就是说，下式是否对所有 $S,T\\subseteq[n]$ 成立？\n\n$$\n\\operatorname{per}_{\\alpha}(A_S)\\operatorname{per}_{\\alpha}(A_T)\\leq \\operatorname{per}_{\\alpha}(A_{S\\cup T})\\operatorname{per}_{\\alpha}(A_{S\\cap T}).\n$$",
+          "title": "Sra 关于可对称化逆 M 矩阵 α-积和式的 Koteljanskii 不等式问题",
+          "value": "两个高斯情形给出 α = 1/2 与 α = 1 时的对数超模性。本题问，单凭正对角相似下的可对称性，能否将同一不等式推广到其余所有正阶，包括逆矩阵的图含环的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Suvrit Sra"
+        ],
+        "locator": "arXiv:2609.39979v1, p. 6, Section 4(b), beginning “For symmetrizable inverse M-matrices”. 第 6 页第 4 节 (b)。",
+        "path": "README.md",
+        "prior_credit": "Suvrit Sra asks the question in §4(b). Theorem 1.1 establishes α = 1, and Remark 3.1 establishes α = 1/2 and records the all-positive-order tree case using Royen (2025, §4). The later TrureTuring result refutes the universal affirmative assertion with a symmetric 4 × 4 inverse M-matrix at α = 1/200.",
+        "revision": "51145144bf0de6c4389efe8a914a45da36a058d1",
+        "sha256": "6b4aed64f5fbf57ece9b60642302dac4831d23ff069b18c872e05da0c6cbd247"
+      },
+      "state": "preparing",
+      "target_digest": "741173f4cdf83919cc497b253c8d62d9f79041c67f1dac02e2cd572ff53253cf"
+    }
+  }
 }
